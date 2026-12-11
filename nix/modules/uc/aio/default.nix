@@ -11,11 +11,7 @@ let
   sdr = if cfg.sdr.enable then "dh" else "dl";
   usb = if cfg.usb.enable then "dh" else "dl";
 
-  # Helper to create config options with default values
-  opt = enable: value: {
-    enable = lib.mkDefault enable;
-    value = lib.mkDefault value;
-  };
+  opt = import ../../../lib/opt.nix lib;
 in
 {
   options.hardware.uconsole.aio = {

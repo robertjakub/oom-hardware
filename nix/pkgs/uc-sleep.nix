@@ -1,12 +1,11 @@
 {
+  fetchFromGitHub,
   lib,
   python3Packages,
-  fetchFromGitHub,
-  ...
 }:
-python3Packages.buildPythonApplication {
+python3Packages.buildPythonApplication (finalAttrs: {
   pname = "uc-sleep";
-  version = "0-unstable-20251215";
+  version = "0-unstable-2025-12-15";
   format = "other";
 
   src = fetchFromGitHub {
@@ -16,9 +15,9 @@ python3Packages.buildPythonApplication {
     hash = "sha256-zJzKKENLPsgun7zGSpNLy6LPcdO55F/XeLDbAxxZpD0=";
   };
 
-  dependencies = with python3Packages; [
-    python-uinput
-    inotify-simple
+  dependencies = [
+    python3Packages.python-uinput
+    python3Packages.inotify-simple
   ];
 
   nativeBuildInputs = [
@@ -42,8 +41,9 @@ python3Packages.buildPythonApplication {
   '';
 
   meta = {
-    description = "uConsole-sleep";
+    description = "Sleep and power-key control for the uConsole";
+    mainProgram = "sleep_power_control";
     license = lib.licenses.mit;
     platforms = lib.platforms.linux;
   };
-}
+})

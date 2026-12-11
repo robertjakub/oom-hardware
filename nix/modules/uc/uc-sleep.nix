@@ -29,7 +29,7 @@ in
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = pkgs.oom-hardware.uc-sleep;
+      default = pkgs.callPackage ../../pkgs/uc-sleep.nix { };
       description = "The uc-sleep package to use";
     };
 

@@ -1,11 +1,7 @@
 { config, lib, ... }:
 let
   cfg = config.hardware.uconsole.aio;
-  # Helper to create config options with default values
-  opt = enable: value: {
-    enable = lib.mkDefault enable;
-    value = lib.mkDefault value;
-  };
+  opt = import ../../../lib/opt.nix lib;
 in
 {
   config = lib.mkIf cfg.lora.enable {

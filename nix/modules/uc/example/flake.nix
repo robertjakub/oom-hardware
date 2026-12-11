@@ -2,7 +2,7 @@
   description = "Example flake for uConsole";
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixos-raspberrypi.url = "github:robertjakub/nixos-raspberrypi/develop"; # stick with my branch
+    nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi/develop";
     nixos-raspberrypi.inputs.nixpkgs.follows = "nixpkgs";
     oom-hardware.url = "github:robertjakub/oom-hardware/devel";
     oom-hardware.inputs.nixpkgs.follows = "nixpkgs";
@@ -23,8 +23,7 @@
           inputs.nixos-raspberrypi.nixosModules.raspberry-pi-5.base
           inputs.oom-hardware.nixosModules.uc.kernel
           inputs.oom-hardware.nixosModules.uc.configtxt
-          # inputs.oom-hardware.nixosModules.uc.base-cm4
-          inputs.oom-hardware.nixosModules.uc.base-cm5
+          inputs.oom-hardware.nixosModules.uc.base
           (
             {
               config,
@@ -35,7 +34,7 @@
             {
               boot.loader.raspberry-pi.bootloader = "kernel"; # default for new installation
               boot.consoleLogLevel = 7;
-              users.users.root.initialPassword = ""; # FIXME
+              users.users.root.initialPassword = "uconsole";
               console = {
                 earlySetup = true;
                 font = "ter-v32n";

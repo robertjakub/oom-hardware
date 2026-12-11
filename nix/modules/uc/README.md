@@ -6,22 +6,34 @@ ClockworkPi uConsole support for NixOS.
 
 see [example flake](example/flake.nix)
 
-## uCimages: building
+## SD images: building
 
 > [!TIP]
 > Images use new generational bootloader for uC-CM4/5 by default.
-> To keep that in your configuration, set `boot.loader.raspberryPi.bootloader = "kernel"`.
+> To keep that in your configuration, set `boot.loader.raspberry-pi.bootloader = "kernel"`.
 
 SD image can be built with:
 
 ```
 cd <flake-main-dir>
 [...]
-nix build .#uCimages.cm4
-nix build .#uCimages.cm5
+nix build .#packages.aarch64-linux.uc-cm4-sdimage
+nix build .#packages.aarch64-linux.uc-cm5-sdimage
 ```
 
-## uCimages: WiFi connectivity
+## First boot: WiFi connectivity
+
+> [!WARNING]
+> The image and the [example flake](example/flake.nix) ship root with the default
+> password `uconsole` — it is public, this repo is. Change it immediately:
+>
+> ```
+> # passwd
+> ```
+>
+> Better yet, drop your key in `users.users.root.openssh.authorizedKeys.keys`
+> and set `services.openssh.settings.PermitRootLogin = "prohibit-password";`
+
 ```
 # systemctl start NetworkManager.service
 # systemctl start sshd.service
@@ -59,13 +71,11 @@ clockworkpi-uconsole
 ## sleep support 
 
 > [!TIP]
-> to consume packages as `pkgs.oom-hardware` import `inputs.oom-hardware.nixosModules.nixpkgs`
-> or use `oom-hardware.packages.aarch64-linux.<package>`
+> packages are also available as `oom-hardware.packages.aarch64-linux.<package>`
 
 ```
 imports = [ inputs.oom-hardware.nixosModules.uc.sleep ];
 services.uc-sleep.enable = true;
-services.uc-sleep.package = pkgs.oom-hardware.uc-sleep;
 ```
 
 ## 4G module 
@@ -88,4 +98,3 @@ hardware.uc-module-4g.enable = true;
 
 - [ClockworkPi](https://www.clockworkpi.com/) for the uConsole hardware
 - [nvmd/nixos-raspberrypi](https://github.com/nvmd/nixos-raspberrypi) for Raspberry Pi NixOS support
-- [nixos-uconsole/nixos-uconsole](https://github.com/nixos-uconsole/nixos-uconsole) for inspiration to make this module easier to use

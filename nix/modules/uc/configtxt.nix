@@ -8,13 +8,7 @@
 
 { lib, ... }:
 let
-  # Helper to create config options with default values
-  # enable: whether the option is set
-  # value: the value to set
-  opt = enable: value: {
-    enable = lib.mkDefault enable;
-    value = lib.mkDefault value;
-  };
+  opt = import ../../lib/opt.nix lib;
 in
 {
   # Extra raw config.txt content (appended to generated config)
